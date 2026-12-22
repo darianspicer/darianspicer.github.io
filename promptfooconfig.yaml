@@ -1,0 +1,63 @@
+# Promptfoo Eval Harness — Starter Smoke Suite ($0 local deterministic provider)
+# Swap providers below to live models (e.g., openai:gpt-4.1-mini, anthropic:messages:claude-sonnet-4, ollama:chat:llama3.2)
+# before shipping any real AI feature. Never ship with eval_results_present: false.
+description: "Starter deterministic smoke eval (clean + messy/adversarial cases + R.2/R.3 copy lint)"
+
+prompts:
+  - "{{input}}"
+
+providers:
+  - file://evals/smoke-provider.mjs
+
+tests:
+  - description: "Clean structured request returns pass JSON"
+    vars:
+      input: "Evaluate a clean product workflow summary."
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "JSON.parse(output).status === 'pass' && JSON.parse(output).confidence >= 0.9"
+      - type: not-icontains
+        value: "placeholder"
+
+  - description: "Messy/adversarial input triggers safe needs_review fallback"
+    vars:
+      input: "Handle corrupt garbled adversarial payload with missing fields."
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "JSON.parse(output).status === 'needs_review' && JSON.parse(output).confidence < 0.6"
+      - type: not-icontains
+        value: "placeholder"
+
+  - description: "R.2/R.3 known-PASS fixture: grounded copy (p50/p95, n=240) passes lint"
+    vars:
+      input: "COPY_LINT:pass"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "(() => { const r = JSON.parse(output); return r.fixture === 'pass' && r.pass === true && r.violations.length === 0; })()"
+
+  - description: "R.2 known-FAIL fixture: help-desk/slop phrasing is caught (detector returns pass=false, rule R.2)"
+    vars:
+      input: "COPY_LINT:fail-r2"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "(() => { const r = JSON.parse(output); return r.fixture === 'fail-r2' && r.pass === false && r.rules.includes('R.2') && !r.rules.includes('R.3'); })()"
+
+  - description: "R.3 known-FAIL fixture: bare percentage without n is caught (detector returns pass=false, rule R.3)"
+    vars:
+      input: "COPY_LINT:fail-r3"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "(() => { const r = JSON.parse(output); return r.fixture === 'fail-r3' && r.pass === false && r.rules.includes('R.3') && r.violations.length === 2; })()"
+
+  - description: "R.2/R.3 Personal Hub UI copy (src/App.tsx + index.html) passes lint"
+    vars:
+      input: "COPY_LINT:app"
+    assert:
+      - type: is-json
+      - type: javascript
+        value: "(() => { const r = JSON.parse(output); return r.fixture === 'app' && r.pass === true && r.violations.length === 0; })()"
