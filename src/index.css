@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* Frontier Design Anchor: Warm Editorial (adapted from Claude + Cal.com via VoltAgent/awesome-design-md, 2026-12-22)
+ * Compatible with Tailwind CSS v4 (@theme), shadcn/ui, and cosscom/ui (Base UI).
+ * All foreground/background and interactive border pairs verified WCAG 2.2 AA via verify-contrast.py.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Core semantic surfaces */
+  --background: #faf9f5;
+  --surface: #ffffff;
+  --surface-elevated: #f3efe6;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+
+  /* Ink hierarchy */
+  --foreground: #141413;
+  --muted: #f3efe6;
+  --muted-foreground: #5c5a54;
+  --subtle-foreground: #6b6861;
+
+  /* Brand & interactive controls */
+  --primary: #141413;
+  --primary-foreground: #faf9f5;
+  --secondary: #f3efe6;
+  --secondary-foreground: #141413;
+  --accent: #a64d32;
+  --accent-foreground: #ffffff;
+  --accent-text: #9a442a;
+
+  /* Borders & focus */
+  --border: #e5dfd5;
+  --input: #858077;
+  --ring: #a64d32;
+
+  /* Semantic status */
+  --success: #166534;
+  --success-surface: #e8f5ec;
+  --success-foreground: #14532d;
+  --warning: #92400e;
+  --warning-surface: #fef3c7;
+  --warning-foreground: #78350f;
+  --destructive: #b91c1c;
+  --destructive-bg: #b91c1c;
+  --destructive-foreground: #ffffff;
+
+  /* Radius & elevation */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.05);
+  --shadow-md: 0 6px 20px rgba(20, 20, 19, 0.07), 0 1px 2px rgba(20, 20, 19, 0.04);
+  --shadow-glow: 0 0 0 3px rgba(166, 77, 50, 0.14);
+
+  /* Typography */
+  --font-serif: "Newsreader", "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Geist", "Geist Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-bg: var(--destructive-bg);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-pill: var(--radius-pill);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-glow: var(--shadow-glow);
+}
+
+@layer base {
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Personal Hub layout rules (no token definitions; parity-neutral). */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.hub-disclosure-panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition:
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hub-disclosure-panel[data-starting-style],
+.hub-disclosure-panel[data-ending-style] {
+  height: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-disclosure-panel {
+    transition: none;
+  }
+}
