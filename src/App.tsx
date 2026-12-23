@@ -41,7 +41,7 @@ const AI_LEADERSHIP: LeadCard[] = [
   {
     index: "01 · Evidence-gated rollout",
     title: "Destiny AI at Follett Software",
-    body: "Led Follett's first generative AI product from a proof of concept with Anthropic and AWS through an evidence-gated rollout, partnering with a direct-report Senior Director, AWS, and Anthropic.",
+    body: "Took Follett's first generative AI product from a proof of concept with Anthropic and AWS through an evidence-gated rollout, partnering with a direct-report Senior Director, AWS, and Anthropic.",
   },
   {
     index: "02 · Core-product judgment",
@@ -183,7 +183,7 @@ export default function App() {
                 I build the orgs where humans and AI systems ship together.
               </h1>
               <p className="mt-5 max-w-[60ch] text-base leading-[1.55] text-muted-foreground sm:text-lg">
-                Led Follett Software&apos;s Destiny AI from proof of concept with Anthropic and AWS
+                Took Follett Software&apos;s Destiny AI from proof of concept with Anthropic and AWS
                 through an evidence-gated rollout to 810+ districts, paired with student-data
                 governance and a commercial move from paid add-on into core.
               </p>

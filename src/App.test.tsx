@@ -114,9 +114,16 @@ describe("Personal Hub", () => {
     ).not.toBeInTheDocument();
     expect(
       screen.getByText(
-        /Led Follett Software's Destiny AI from proof of concept with Anthropic and AWS/,
+        /Took Follett Software's Destiny AI from proof of concept with Anthropic and AWS/,
       ),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Took Follett's first generative AI product from a proof of concept with Anthropic and AWS/,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Led Follett Software's Destiny AI/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Led Follett's first generative AI product/)).not.toBeInTheDocument();
     expect(
       screen.getByText("I specify, direct, and evaluate working prototypes with AI tools.", {
         exact: false,
@@ -162,7 +169,25 @@ describe("Personal Hub", () => {
     expect(screen.queryByTestId("eval-drawer")).not.toBeInTheDocument();
     const html = readFileSync(resolve(process.cwd(), "index.html"), "utf8");
     expect(html).toContain("<title>Darian Spicer — Product &amp; Design Leadership</title>");
+    expect(html).toContain(
+      'content="I build the orgs where humans and AI systems ship together. Took Follett Software\'s Destiny AI from proof of concept through an evidence-gated rollout to 810+ districts."',
+    );
+    expect(html).toContain('<link rel="canonical" href="https://darianspicer.com/" />');
+    expect(html).toContain('<meta property="og:type" content="website" />');
+    expect(html).toContain('<meta property="og:site_name" content="Darian Spicer" />');
+    expect(html).toContain('<meta property="og:url" content="https://darianspicer.com/" />');
+    expect(html).toContain(
+      '<meta property="og:title" content="Darian Spicer — Product &amp; Design Leadership" />',
+    );
+    expect(html).toContain('<meta name="twitter:card" content="summary" />');
+    expect(html).toContain(
+      '<meta name="twitter:title" content="Darian Spicer — Product &amp; Design Leadership" />',
+    );
+    expect(html).not.toMatch(/og:image|twitter:image|portrait|<video/i);
+    expect(html).not.toMatch(/github\.io/);
     expect(html).not.toMatch(/Meridian|dark/);
+    const cname = readFileSync(resolve(process.cwd(), "public/CNAME"), "utf8");
+    expect(cname).toBe("darianspicer.com\n");
   });
 
   it("renders cleanly when localStorage holds corrupt or stale data", () => {
