@@ -56,6 +56,16 @@ async function expectFiveSections(page: Page) {
     page.getByRole("heading", { level: 2, name: "Start a conversation" }),
   ).toBeAttached();
   expect(await page.locator("main section").count()).toBe(5);
+  await expect(
+    page.getByText(
+      "Took Follett Software's Destiny AI from proof of concept with Anthropic and AWS through an evidence-gated rollout to 810+ districts, paired with student-data governance and a commercial move from paid add-on into core.",
+    ),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "Took Follett's first generative AI product from a proof of concept with Anthropic and AWS through an evidence-gated rollout, partnering with a direct-report Senior Director, AWS, and Anthropic.",
+    ),
+  ).toBeVisible();
 }
 
 async function measureTapTargets(page: Page, label: string) {
